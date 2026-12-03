@@ -1,3 +1,5 @@
+> 🇹🇭 **Kruoop Thai fork** — อ่านภาษาไทย: [README.th.md](README.th.md). Adds Thai-service secret rules, Thai keywords and an opt-in Thai PDPA/PII mode on top of upstream [gitleaks/gitleaks](https://github.com/gitleaks/gitleaks) (MIT, all credit to the original authors).
+
 # Gitleaks
 
 ```

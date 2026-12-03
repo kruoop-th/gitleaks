@@ -17,7 +17,13 @@ import (
 
 var (
 	//go:embed gitleaks.toml
-	DefaultConfig string
+	upstreamConfig string
+
+	// Kruoop Thai fork: Thai provider/keyword rules run by default.
+	//go:embed thai.toml
+	thaiConfig string
+
+	DefaultConfig = upstreamConfig + "\n" + thaiConfig
 
 	// use to keep track of how many configs we can extend
 	// yea I know, globals bad

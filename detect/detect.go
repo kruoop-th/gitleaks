@@ -553,6 +553,11 @@ func (d *Detector) detectRule(fragment Fragment, currentRaw string, r config.Rul
 			}
 		}
 
+		if r.RuleID == thaiNationalIDRule && !validThaiNationalID(finding.Secret) {
+			logger.Trace().Msg("skipping finding: Thai national ID checksum mismatch")
+			continue
+		}
+
 		// check if the result matches any of the global allowlists.
 		if isAllowed, event := checkFindingAllowed(logger, finding, fragment, currentLine, d.Config.Allowlists); isAllowed {
 			event.Msg("skipping finding: global allowlist")

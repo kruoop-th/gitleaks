@@ -1,0 +1,112 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Kruoop Thai rule pack (secrets) — gitleaks flavour
+#
+# Embedded and appended to the default config (see config.go), so these rules
+# run on every default scan. Keep regexes and IDs identical to the betterleaks
+# fork's config/thai.toml; testdata/thai/cases.json checks both forks.
+#
+# If upstream ever ships a rule with the same ID, drop ours (no duplicates).
+# Thai PII (national ID, bank account, mobile) is opt-in: config/thai-pii.toml.
+# ─────────────────────────────────────────────────────────────────────────────
+
+[[rules]]
+id = "line-channel-secret"
+description = "ตรวจพบ LINE Channel Secret (Messaging API / LINE Login) — ใช้ปลอมลายเซ็น webhook และขอ access token แทนบอท/แอปได้"
+regex = '''(?i)[\w.-]{0,50}?(?:channel[_.-]?secret|(?:\b|_)line[_.-]?(?:login[_.-]?|messaging[_.-]?|oa[_.-]?(?:link[_.-]?)?|bot[_.-]?)?(?:client[_.-]?|channel[_.-]?)?secret)(?:[ \t\w.-]{0,20})[\s'"]{0,3}(?:=|>|:{1,3}=|\|\||:|=>|\?=|,)[\x60'"\s=]{0,5}([a-f0-9]{32})(?:[\x60'"\s;]|\\[nr]|$)'''
+entropy = 3
+keywords = ["secret"]
+tags = ["thai", "line"]
+
+[[rules]]
+id = "line-channel-access-token"
+description = "ตรวจพบ LINE Channel Access Token — ส่งข้อความ/broadcast ในนามบัญชี LINE OA ได้"
+regex = '''(?i)[\w.-]{0,50}?(?:channel[_.-]?access[_.-]?token|(?:\b|_)line[_.-]?(?:[a-z]+[_.-]?){0,2}access[_.-]?token)(?:[ \t\w.-]{0,20})[\s'"]{0,3}(?:=|>|:{1,3}=|\|\||:|=>|\?=|,)[\x60'"\s=]{0,5}([a-z0-9+/]{100,250}={0,2})(?:[\x60'"\s;]|\\[nr]|$)'''
+entropy = 4
+keywords = ["access_token", "accesstoken", "access-token", "access.token"]
+tags = ["thai", "line"]
+
+[[rules]]
+id = "line-notify-token"
+description = "ตรวจพบ LINE Notify Token — บริการปิดแล้ว (31 มี.ค. 2025) แต่ควรลบออกจากโค้ดและประวัติ git"
+regex = '''(?i)[\w.-]{0,50}?(?:(?:\b|_)line[_.-]?notify)(?:[ \t\w.-]{0,20})[\s'"]{0,3}(?:=|>|:{1,3}=|\|\||:|=>|\?=|,)[\x60'"\s=]{0,5}([a-z0-9]{43})(?:[\x60'"\s;]|\\[nr]|$)'''
+entropy = 3.5
+keywords = ["notify"]
+tags = ["thai", "line"]
+
+[[rules]]
+id = "omise-secret-key"
+description = "ตรวจพบ Omise (Opn Payments) Secret Key — สร้าง/คืนเงิน/ดูข้อมูลลูกค้าแทนร้านค้าได้ ต้อง rotate ทันที"
+regex = '''\b(skey_(?:test_|live_)?[0-9a-z]{19,24})\b'''
+keywords = ["skey_"]
+tags = ["thai", "payment", "omise"]
+[[rules.allowlists]]
+regexes = ['''^skey_(?:test_|live_)?(?:x+|0+|1+|no1t4tnemucod0e51mo|4xsjvwfnvb2g0l81sjz)$''']
+
+[[rules]]
+id = "omise-public-key"
+description = "ตรวจพบ Omise (Opn Payments) Public Key — ไม่ใช่ความลับโดยตรง แต่ระบุบัญชีร้านค้าได้ ควรตรวจว่าไม่มี secret key หลุดคู่กัน"
+regex = '''\b(pkey_(?:test_|live_)?[0-9a-z]{19,24})\b'''
+keywords = ["pkey_"]
+tags = ["thai", "payment", "omise"]
+[[rules.allowlists]]
+regexes = ['''^pkey_(?:test_|live_)?(?:x+|0+|1+|no1t4tnemucod0e51mo)$''']
+
+[[rules]]
+id = "2c2p-secret-key"
+description = "ตรวจพบ 2C2P Secret Key (Merchant SHA Key) — ใช้เซ็น payment token/JWT แทนร้านค้าได้"
+regex = '''(?i)[\w.-]{0,50}?(?:2c2p)(?:[ \t\w.-]{0,20})[\s'"]{0,3}(?:=|>|:{1,3}=|\|\||:|=>|\?=|,)[\x60'"\s=]{0,5}([a-f0-9]{64})(?:[\x60'"\s;]|\\[nr]|$)'''
+entropy = 3
+keywords = ["2c2p"]
+tags = ["thai", "payment"]
+
+[[rules]]
+id = "gbprimepay-key"
+description = "ตรวจพบคีย์ GB Prime Pay (secret key / token / customer key) — ใช้เรียก API รับชำระเงินแทนร้านค้าได้"
+regex = '''(?i)[\w.-]{0,50}?(?:gb[_.-]?prime(?:[_.-]?pay)?[\w.-]{0,20}?(?:secret|token|key))(?:[ \t\w.-]{0,20})[\s'"]{0,3}(?:=|>|:{1,3}=|\|\||:|=>|\?=|,)[\x60'"\s=]{0,5}([a-z0-9+/_=-]{20,200})(?:[\x60'"\s;]|\\[nr]|$)'''
+entropy = 3.5
+keywords = ["prime"]
+tags = ["thai", "payment"]
+
+[[rules]]
+id = "kbank-api-secret"
+description = "ตรวจพบ KBank (K-API) Consumer Secret/Key — ขอ OAuth token เข้าระบบธนาคารกสิกรไทยแทนแอปได้"
+regex = '''(?i)[\w.-]{0,50}?(?:(?:kbank|kasikorn|k[_.-]?api)[\w.-]{0,20}?(?:secret|key|token))(?:[ \t\w.-]{0,20})[\s'"]{0,3}(?:=|>|:{1,3}=|\|\||:|=>|\?=|,)[\x60'"\s=]{0,5}([a-z0-9_-]{16,64})(?:[\x60'"\s;]|\\[nr]|$)'''
+entropy = 3.5
+keywords = ["kbank", "kasikorn", "kapi", "k_api", "k-api"]
+tags = ["thai", "bank"]
+
+[[rules]]
+id = "scb-api-secret"
+description = "ตรวจพบ SCB Open API Key/Secret — ขอ OAuth token เข้าระบบธนาคารไทยพาณิชย์แทนแอปได้"
+regex = '''(?i)[\w.-]{0,50}?(?:(?:\b|_)scb[\w.-]{0,20}?(?:secret|key|token)|application[_.-]?secret)(?:[ \t\w.-]{0,20})[\s'"]{0,3}(?:=|>|:{1,3}=|\|\||:|=>|\?=|,)[\x60'"\s=]{0,5}([a-z0-9_-]{16,64})(?:[\x60'"\s;]|\\[nr]|$)'''
+entropy = 3.5
+keywords = ["scb", "applicationsecret", "application_secret", "application-secret"]
+tags = ["thai", "bank"]
+
+[[rules]]
+id = "thaibulksms-api-secret"
+description = "ตรวจพบ ThaiBulkSMS API Key/Secret — ส่ง SMS ในนามบัญชีและใช้เครดิตได้"
+regex = '''(?i)[\w.-]{0,50}?(?:thai[_.-]?bulk[_.-]?sms[\w.-]{0,20}?(?:secret|key))(?:[ \t\w.-]{0,20})[\s'"]{0,3}(?:=|>|:{1,3}=|\|\||:|=>|\?=|,)[\x60'"\s=]{0,5}([a-z0-9_-]{16,64})(?:[\x60'"\s;]|\\[nr]|$)'''
+entropy = 3.5
+keywords = ["bulksms", "bulk_sms", "bulk-sms"]
+tags = ["thai", "sms"]
+
+# Thai words for password/key/token/secret followed by an assignment.
+# The value class is ASCII-only on purpose: Thai prose after "รหัสผ่าน:" is
+# instructions, not a secret, and must never be captured.
+[[rules]]
+id = "thai-generic-secret"
+description = "ตรวจพบรหัสผ่าน/คีย์/โทเคนที่กำหนดค่าไว้หลังคำภาษาไทย (เช่น รหัสผ่าน = ...) — อาจเป็นความลับที่ hardcode ไว้"
+regex = '''(?i)(?:รหัสผ่าน|พาสเวิร์ด|พาสเวิด|รหัสลับ|คีย์|โทเคน|โทเค็น|ความลับ|ซีเคร็ต|ซีเคร็ท|ซีเครท|กุญแจลับ)[^\n=:：'"\x60{}()<>;,]{0,20}?\s*(?:=|:|：|=>|คือ)\s*["'\x60]?([a-z0-9!@#$%^&*()_+=\[\]{}|.,/?~-]{8,150})["'\x60]?(?:[\s;,]|$)'''
+entropy = 3
+keywords = ["รหัสผ่าน", "พาสเวิร์ด", "พาสเวิด", "รหัสลับ", "คีย์", "โทเคน", "โทเค็น", "ความลับ", "ซีเคร็ต", "ซีเคร็ท", "ซีเครท", "กุญแจลับ"]
+tags = ["thai", "generic"]
+[[rules.allowlists]]
+regexTarget = "match"
+regexes = ['''คีย์บอร์ด|คีย์เวิร์ด|คีย์ลัด|คีย์แมป''']
+[[rules.allowlists]]
+regexes = [
+  '''(?i)^(?:x+|\*+|\.+|<.*>|\$\{.*\}|\{\{.*\}\}|%[a-z_]+%)$''',
+  '''(?i)^(?:your|example|changeme|placeholder|password|secret|token|dummy|sample|todo)''',
+  '''(?i)^(?:process\.env|import\.meta\.env|os\.environ|os\.getenv|env\.|getenv)''',
+]

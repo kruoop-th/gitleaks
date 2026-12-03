@@ -1,0 +1,45 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Kruoop Thai PII pack (PDPA) — gitleaks flavour. OFF by default, opt-in:
+#
+#   gitleaks dir . --config config/thai-pii.toml --redact
+#
+# Extends the default config (upstream rules + config/thai.toml), so one scan
+# finds secrets and Thai personal data. Always run with --redact: otherwise
+# the report itself becomes a file of personal data.
+#
+# thai-national-id is checksum-validated in code (detect/thai.go).
+# Keep regexes identical to the betterleaks fork; testdata/thai/cases.json
+# checks both.
+# ─────────────────────────────────────────────────────────────────────────────
+title = "gitleaks + Kruoop Thai PII (PDPA)"
+
+[extend]
+useDefault = true
+
+# 13-digit Thai national ID. A bare 13-digit number only counts next to an ID
+# keyword (epoch-millisecond timestamps are 13 digits too); the dashed
+# 1-4-5-2-1 card format counts anywhere. Check digit is validated in code.
+[[rules]]
+id = "thai-national-id"
+description = "ตรวจพบเลขประจำตัวประชาชนไทย 13 หลัก (ผ่าน checksum) — ข้อมูลส่วนบุคคลตาม PDPA"
+regex = '''(?i)(?:(?:เลขประจำตัวประชาชน|เลขบัตรประชาชน|บัตรประชาชน|เลขบัตรประจำตัว|citizen[_ .-]?id|national[_ .-]?id|id[_ .-]?card|thai[_ .-]?id|personal[_ .-]?id)[^\n\d]{0,30}(\d{13})|\b(\d[- ]\d{4}[- ]\d{5}[- ]\d{2}[- ]\d))\b'''
+tags = ["thai", "pii", "pdpa"]
+
+# Thai bank account: 10 digits (XXX-X-XXXXX-X) or 12 digits (GSB/BAAC), only
+# next to an account keyword. No public checksum exists.
+[[rules]]
+id = "thai-bank-account"
+description = "ตรวจพบเลขบัญชีธนาคารไทย (มีคำว่าเลขบัญชีกำกับ) — ข้อมูลส่วนบุคคล/การเงินตาม PDPA"
+regex = '''(?i)(?:เลขที่บัญชี|เลขบัญชี|บัญชีเลขที่|บัญชีธนาคาร|bank[_ .-]?(?:account|acct)(?:[_ .-]?(?:no|number|num))?|account[_ .-]?(?:no|number|num)|acct[_ .-]?(?:no|number|num))[^\n\d]{0,30}(\d{3}-?\d-?\d{5}-?\d|\d{12})\b'''
+keywords = ["บัญชี", "account", "acct"]
+tags = ["thai", "pii", "pdpa"]
+[[rules.allowlists]]
+regexes = ['''^(?:000|0123456789$|1234567890$|0{10}|0{12})''']
+
+# Thai mobile: +66 form or dashed/spaced 0X-XXX-XXXX anywhere; a bare
+# 10-digit 06/08/09 number only next to a phone keyword.
+[[rules]]
+id = "thai-mobile-number"
+description = "ตรวจพบเบอร์มือถือไทย — ข้อมูลส่วนบุคคลตาม PDPA"
+regex = '''(?i)(?:(?:เบอร์โทร|เบอร์|โทรศัพท์|โทร|มือถือ|phone|mobile|tel|msisdn)[^\n\d+]{0,20}(0[689]\d{8})|(\+66[ -]?[689]\d[ -]?\d{3}[ -]?\d{4}|\b0[689]\d[ -]\d{3}[ -]\d{4}))\b'''
+tags = ["thai", "pii", "pdpa"]

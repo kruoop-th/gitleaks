@@ -1,0 +1,499 @@
+[
+ {
+  "pack": "secrets",
+  "rule": "line-channel-secret",
+  "name": "env LINE_CHANNEL_SECRET",
+  "input": "LINE_CHANNEL_SECRET=29d7e983f5e42b5de03c4b006e6af969",
+  "secret": "29d7e983f5e42b5de03c4b006e6af969"
+ },
+ {
+  "pack": "secrets",
+  "rule": "line-channel-secret",
+  "name": "messaging channel secret",
+  "input": "LINE_MESSAGING_CHANNEL_SECRET=\"26abc292c803bfd1c3dafbb650a909fa\"",
+  "secret": "26abc292c803bfd1c3dafbb650a909fa"
+ },
+ {
+  "pack": "secrets",
+  "rule": "line-channel-secret",
+  "name": "js channelSecret",
+  "input": "const config = { channelSecret: '29d7e983f5e42b5de03c4b006e6af969' }",
+  "secret": "29d7e983f5e42b5de03c4b006e6af969"
+ },
+ {
+  "pack": "secrets",
+  "rule": "line-channel-secret",
+  "name": "nextauth LINE_CLIENT_SECRET",
+  "input": "LINE_CLIENT_SECRET: 26abc292c803bfd1c3dafbb650a909fa",
+  "secret": "26abc292c803bfd1c3dafbb650a909fa"
+ },
+ {
+  "pack": "secrets",
+  "rule": "line-channel-secret",
+  "name": "pipeline secret is not LINE",
+  "input": "PIPELINE_SECRET=29d7e983f5e42b5de03c4b006e6af969",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "line-channel-secret",
+  "name": "placeholder",
+  "input": "LINE_CHANNEL_SECRET=YOUR_CHANNEL_SECRET",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "line-channel-secret",
+  "name": "env reference",
+  "input": "channelSecret: process.env.LINE_CHANNEL_SECRET",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "line-channel-access-token",
+  "name": "env long-lived token",
+  "input": "LINE_CHANNEL_ACCESS_TOKEN=6RewKQnRhUocYdvtxm2mmMXDih/lw9VBmH3BI1kSvZvBsFjbpYpuIW1DnORNMJckZ+UmzzA0IUFZBj3pMLCyuPvJsTMiW4OX51lfC5erxZOIGz2Yk9kO9ILkgneO/zcMbPJxRYsANR0tfFeVzyrdGVAEU+aStk3pKDN44PzaAvA=",
+  "secret": "6RewKQnRhUocYdvtxm2mmMXDih/lw9VBmH3BI1kSvZvBsFjbpYpuIW1DnORNMJckZ+UmzzA0IUFZBj3pMLCyuPvJsTMiW4OX51lfC5erxZOIGz2Yk9kO9ILkgneO/zcMbPJxRYsANR0tfFeVzyrdGVAEU+aStk3pKDN44PzaAvA="
+ },
+ {
+  "pack": "secrets",
+  "rule": "line-channel-access-token",
+  "name": "messaging access token",
+  "input": "LINE_MESSAGING_ACCESS_TOKEN='6RewKQnRhUocYdvtxm2mmMXDih/lw9VBmH3BI1kSvZvBsFjbpYpuIW1DnORNMJckZ+UmzzA0IUFZBj3pMLCyuPvJsTMiW4OX51lfC5erxZOIGz2Yk9kO9ILkgneO/zcMbPJxRYsANR0tfFeVzyrdGVAEU+aStk3pKDN44PzaAvA='",
+  "secret": "6RewKQnRhUocYdvtxm2mmMXDih/lw9VBmH3BI1kSvZvBsFjbpYpuIW1DnORNMJckZ+UmzzA0IUFZBj3pMLCyuPvJsTMiW4OX51lfC5erxZOIGz2Yk9kO9ILkgneO/zcMbPJxRYsANR0tfFeVzyrdGVAEU+aStk3pKDN44PzaAvA="
+ },
+ {
+  "pack": "secrets",
+  "rule": "line-channel-access-token",
+  "name": "js channelAccessToken",
+  "input": "channelAccessToken: \"6RewKQnRhUocYdvtxm2mmMXDih/lw9VBmH3BI1kSvZvBsFjbpYpuIW1DnORNMJckZ+UmzzA0IUFZBj3pMLCyuPvJsTMiW4OX51lfC5erxZOIGz2Yk9kO9ILkgneO/zcMbPJxRYsANR0tfFeVzyrdGVAEU+aStk3pKDN44PzaAvA=\",",
+  "secret": "6RewKQnRhUocYdvtxm2mmMXDih/lw9VBmH3BI1kSvZvBsFjbpYpuIW1DnORNMJckZ+UmzzA0IUFZBj3pMLCyuPvJsTMiW4OX51lfC5erxZOIGz2Yk9kO9ILkgneO/zcMbPJxRYsANR0tfFeVzyrdGVAEU+aStk3pKDN44PzaAvA="
+ },
+ {
+  "pack": "secrets",
+  "rule": "line-channel-access-token",
+  "name": "short value",
+  "input": "LINE_CHANNEL_ACCESS_TOKEN=abc123",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "line-channel-access-token",
+  "name": "placeholder",
+  "input": "channelAccessToken: \"YOUR_CHANNEL_ACCESS_TOKEN\"",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "line-notify-token",
+  "name": "env LINE_NOTIFY_TOKEN",
+  "input": "LINE_NOTIFY_TOKEN=SWYAjrIFpgPD41kRdbuD4Mb3gIy2zh3uaH8RsYgR4ka",
+  "secret": "SWYAjrIFpgPD41kRdbuD4Mb3gIy2zh3uaH8RsYgR4ka"
+ },
+ {
+  "pack": "secrets",
+  "rule": "line-notify-token",
+  "name": "placeholder",
+  "input": "LINE_NOTIFY_TOKEN=<your-line-notify-token>",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "omise-secret-key",
+  "name": "test secret key",
+  "input": "OMISE_SECRET_KEY=skey_test_5lzqctthi3f25yu5hid",
+  "secret": "skey_test_5lzqctthi3f25yu5hid"
+ },
+ {
+  "pack": "secrets",
+  "rule": "omise-secret-key",
+  "name": "live secret key",
+  "input": "omise.api_secret = 'skey_55j3b0ywc660nxbz39p'",
+  "secret": "skey_55j3b0ywc660nxbz39p"
+ },
+ {
+  "pack": "secrets",
+  "rule": "omise-secret-key",
+  "name": "doc example key",
+  "input": "Omise.secret_api_key = 'skey_test_no1t4tnemucod0e51mo'",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "omise-secret-key",
+  "name": "too short",
+  "input": "skey_test_123",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "omise-secret-key",
+  "name": "xxx placeholder",
+  "input": "skey_test_xxxxxxxxxxxxxxxxxxx",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "omise-public-key",
+  "name": "test public key",
+  "input": "OMISE_PUBLIC_KEY=pkey_test_5jmqlsq6u0iauzr54kq",
+  "secret": "pkey_test_5jmqlsq6u0iauzr54kq"
+ },
+ {
+  "pack": "secrets",
+  "rule": "omise-public-key",
+  "name": "doc example key",
+  "input": "Omise.public_api_key = 'pkey_test_no1t4tnemucod0e51mo'",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "2c2p-secret-key",
+  "name": "env 2C2P secret",
+  "input": "PAYMENT_2C2P_SECRET_KEY=E6E25B25A25C80C294F9AC025DF0DCAB187138CCD7CC7321C2791C8688675FBC",
+  "secret": "E6E25B25A25C80C294F9AC025DF0DCAB187138CCD7CC7321C2791C8688675FBC"
+ },
+ {
+  "pack": "secrets",
+  "rule": "2c2p-secret-key",
+  "name": "no 2c2p keyword",
+  "input": "SECRET_KEY=E6E25B25A25C80C294F9AC025DF0DCAB187138CCD7CC7321C2791C8688675FBC",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "2c2p-secret-key",
+  "name": "merchant id is not secret",
+  "input": "TWOC2P_MERCHANT_ID=JT01",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "gbprimepay-key",
+  "name": "secret key",
+  "input": "GBPRIMEPAY_SECRET_KEY=HexFfcd67SuIsQkFp6OHiYdiTymJuYMe",
+  "secret": "HexFfcd67SuIsQkFp6OHiYdiTymJuYMe"
+ },
+ {
+  "pack": "secrets",
+  "rule": "gbprimepay-key",
+  "name": "token",
+  "input": "gbPrimePayToken: \"HexFfcd67SuIsQkFp6OHiYdiTymJuYMe\"",
+  "secret": "HexFfcd67SuIsQkFp6OHiYdiTymJuYMe"
+ },
+ {
+  "pack": "secrets",
+  "rule": "gbprimepay-key",
+  "name": "low entropy",
+  "input": "GBPRIMEPAY_SECRET_KEY=aaaaaaaaaaaaaaaaaaaaaaaa",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "kbank-api-secret",
+  "name": "consumer secret",
+  "input": "KBANK_CONSUMER_SECRET=uQO7asZDoNU1IwLCyWAYsirHMqd3tKDQ",
+  "secret": "uQO7asZDoNU1IwLCyWAYsirHMqd3tKDQ"
+ },
+ {
+  "pack": "secrets",
+  "rule": "kbank-api-secret",
+  "name": "consumer id without secret word",
+  "input": "KBANK_CONSUMER_ID=a1b2c3d4e5f6g7h8",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "scb-api-secret",
+  "name": "api secret",
+  "input": "SCB_API_SECRET=JdkO2yTX848TghAA2m2Rxuy0",
+  "secret": "JdkO2yTX848TghAA2m2Rxuy0"
+ },
+ {
+  "pack": "secrets",
+  "rule": "scb-api-secret",
+  "name": "applicationSecret",
+  "input": "\"applicationSecret\": \"JdkO2yTX848TghAA2m2Rxuy0\"",
+  "secret": "JdkO2yTX848TghAA2m2Rxuy0"
+ },
+ {
+  "pack": "secrets",
+  "rule": "scb-api-secret",
+  "name": "scb word in prose",
+  "input": "Read the SCB key handbook at https://developer.scb.co.th",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "thaibulksms-api-secret",
+  "name": "api secret",
+  "input": "THAIBULKSMS_API_SECRET=3lsk4Xa1x8UfjwZDYq7YCu1stGXSPPTp",
+  "secret": "3lsk4Xa1x8UfjwZDYq7YCu1stGXSPPTp"
+ },
+ {
+  "pack": "secrets",
+  "rule": "thaibulksms-api-secret",
+  "name": "placeholder",
+  "input": "THAIBULKSMS_API_KEY=changeme",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "thaibulksms-api-secret",
+  "name": "low entropy",
+  "input": "THAIBULKSMS_API_SECRET=aaaaaaaaaaaaaaaaaaaa",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "thai-generic-secret",
+  "name": "รหัสผ่าน =",
+  "input": "รหัสผ่าน = \"Xk9#mP2vQ7rT\"",
+  "secret": "Xk9#mP2vQ7rT"
+ },
+ {
+  "pack": "secrets",
+  "rule": "thai-generic-secret",
+  "name": "รหัสผ่านฐานข้อมูล:",
+  "input": "รหัสผ่านฐานข้อมูล: Pg_8sK2!dQw9",
+  "secret": "Pg_8sK2!dQw9"
+ },
+ {
+  "pack": "secrets",
+  "rule": "thai-generic-secret",
+  "name": "โทเค็น full-width colon",
+  "input": "โทเค็น：9fK2mQ8xLp3vN7tR",
+  "secret": "9fK2mQ8xLp3vN7tR"
+ },
+ {
+  "pack": "secrets",
+  "rule": "thai-generic-secret",
+  "name": "คีย์ API คือ",
+  "input": "คีย์ API คือ sk-7Hq2Lm9Xv4Rt8Kp1",
+  "secret": "sk-7Hq2Lm9Xv4Rt8Kp1"
+ },
+ {
+  "pack": "secrets",
+  "rule": "thai-generic-secret",
+  "name": "พาสเวิร์ด in yaml",
+  "input": "พาสเวิร์ด: 'Tr0ub4dor&3xyz'",
+  "secret": "Tr0ub4dor&3xyz"
+ },
+ {
+  "pack": "secrets",
+  "rule": "thai-generic-secret",
+  "name": "ซีเคร็ต in code",
+  "input": "const ซีเคร็ต = \"aZ3$kL9pQ2wE\"",
+  "secret": "aZ3$kL9pQ2wE"
+ },
+ {
+  "pack": "secrets",
+  "rule": "thai-generic-secret",
+  "name": "Thai prose after keyword",
+  "input": "รหัสผ่าน: ต้องมีอย่างน้อย 8 ตัวอักษร",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "thai-generic-secret",
+  "name": "keyboard",
+  "input": "คีย์บอร์ด = \"Logitech-MX-Keys-2024\"",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "thai-generic-secret",
+  "name": "postal code",
+  "input": "รหัสไปรษณีย์: 10110",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "thai-generic-secret",
+  "name": "product code",
+  "input": "รหัสสินค้า: SKU-2024-ABCD-99",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "thai-generic-secret",
+  "name": "angle placeholder",
+  "input": "โทเคน = <YOUR_TOKEN>",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "thai-generic-secret",
+  "name": "xxx placeholder",
+  "input": "รหัสผ่าน: xxxxxxxx",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "thai-generic-secret",
+  "name": "instruction",
+  "input": "ใส่คีย์ของคุณในไฟล์ .env",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "thai-generic-secret",
+  "name": "env reference",
+  "input": "คีย์ = process.env.OMISE_SECRET_KEY",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "thai-generic-secret",
+  "name": "low entropy",
+  "input": "รหัสผ่าน: aaaaaaaabbbb",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "thai-generic-secret",
+  "name": "JSX ternary label then other attribute",
+  "input": "<button aria-label={showPassword ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน'} aria-pressed={showPassword}>",
+  "secret": null
+ },
+ {
+  "pack": "secrets",
+  "rule": "thai-generic-secret",
+  "name": "keyword inside a string literal",
+  "input": "toast.error(\"โทเคนหมดอายุ\"); token = refreshToken",
+  "secret": null
+ },
+ {
+  "pack": "pii",
+  "rule": "thai-national-id",
+  "name": "keyword + 13 digits",
+  "input": "เลขประจำตัวประชาชน: 1101700230708",
+  "secret": "1101700230708"
+ },
+ {
+  "pack": "pii",
+  "rule": "thai-national-id",
+  "name": "dashed card format anywhere",
+  "input": "ลูกค้า 3-1005-00123-45-8 ยืนยันแล้ว",
+  "secret": "3-1005-00123-45-8"
+ },
+ {
+  "pack": "pii",
+  "rule": "thai-national-id",
+  "name": "json citizen_id",
+  "input": "{\"citizen_id\": \"1700000000002\"}",
+  "secret": "1700000000002"
+ },
+ {
+  "pack": "pii",
+  "rule": "thai-national-id",
+  "name": "bad check digit",
+  "input": "เลขบัตรประชาชน 1101700230709",
+  "secret": null
+ },
+ {
+  "pack": "pii",
+  "rule": "thai-national-id",
+  "name": "dashed bad check digit",
+  "input": "3-1005-00123-45-9",
+  "secret": null
+ },
+ {
+  "pack": "pii",
+  "rule": "thai-national-id",
+  "name": "ms timestamp passing checksum, no keyword",
+  "input": "{\"created_at\": 1733212345600}",
+  "secret": null
+ },
+ {
+  "pack": "pii",
+  "rule": "thai-national-id",
+  "name": "snowflake id",
+  "input": "id: 1733212345600123",
+  "secret": null
+ },
+ {
+  "pack": "pii",
+  "rule": "thai-national-id",
+  "name": "order number",
+  "input": "order_no=1101700230708",
+  "secret": null
+ },
+ {
+  "pack": "pii",
+  "rule": "thai-bank-account",
+  "name": "Thai keyword dashed",
+  "input": "เลขที่บัญชี 123-4-56789-0 ธนาคารกสิกรไทย",
+  "secret": "123-4-56789-0"
+ },
+ {
+  "pack": "pii",
+  "rule": "thai-bank-account",
+  "name": "english keyword plain",
+  "input": "bank_account_number: \"4021234567\"",
+  "secret": "4021234567"
+ },
+ {
+  "pack": "pii",
+  "rule": "thai-bank-account",
+  "name": "12-digit GSB",
+  "input": "เลขบัญชี: 020012345678",
+  "secret": "020012345678"
+ },
+ {
+  "pack": "pii",
+  "rule": "thai-bank-account",
+  "name": "no keyword",
+  "input": "ref 123-4-56789-0",
+  "secret": null
+ },
+ {
+  "pack": "pii",
+  "rule": "thai-bank-account",
+  "name": "stripe us test account",
+  "input": "account_number: \"000123456789\"",
+  "secret": null
+ },
+ {
+  "pack": "pii",
+  "rule": "thai-mobile-number",
+  "name": "dashed",
+  "input": "ติดต่อ 081-234-5678",
+  "secret": "081-234-5678"
+ },
+ {
+  "pack": "pii",
+  "rule": "thai-mobile-number",
+  "name": "+66",
+  "input": "call +66 81 234 5678 now",
+  "secret": "+66 81 234 5678"
+ },
+ {
+  "pack": "pii",
+  "rule": "thai-mobile-number",
+  "name": "keyword bare",
+  "input": "เบอร์โทร: 0912345678",
+  "secret": "0912345678"
+ },
+ {
+  "pack": "pii",
+  "rule": "thai-mobile-number",
+  "name": "bare without keyword",
+  "input": "invoice 0912345678",
+  "secret": null
+ },
+ {
+  "pack": "pii",
+  "rule": "thai-mobile-number",
+  "name": "landline",
+  "input": "โทร 02-123-4567",
+  "secret": null
+ },
+ {
+  "pack": "pii",
+  "rule": "thai-mobile-number",
+  "name": "longer number",
+  "input": "tel: 08123456789012",
+  "secret": null
+ }
+]
